@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EngDoc Studio — Gerador de Relatórios Técnicos UFPA / ABNT</title>
+  <title>EngDoc Studio — Relatórios PPGEC / ABNT</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -15,128 +15,106 @@
       --first-indent: 1.25cm;
       --heading-top: 18pt;
       --block-margin: 12pt;
+      --crest-height: 24mm;
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #f1f5f9;
-      color: #0f172a;
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    /* Folha A4 ABNT */
     .a4-page {
       width: 210mm;
       min-height: 297mm;
       background: #ffffff;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
-      padding: 30mm 20mm 20mm 30mm; /* Margens ABNT: Sup 3cm, Esq 3cm, Inf 2cm, Dir 2cm */
-      margin: 0 auto 24px auto;
-      font-family: 'Times New Roman', Times, serif;
+      color: #111827;
+      padding: 30mm 20mm 20mm 30mm;
+      font-family: "Times New Roman", Times, Georgia, serif;
       font-size: 12pt;
-      color: #000000;
+      line-height: var(--line-height);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+      margin: 0 auto 24px auto;
       position: relative;
-      box-sizing: border-box;
+      text-align: justify;
     }
 
-    .a4-body p {
-      line-height: var(--line-height);
+    .a4-page p {
+      margin-top: 0;
       margin-bottom: var(--para-spacing);
-      text-align: justify;
       text-indent: var(--first-indent);
     }
 
-    .a4-body p.no-indent {
+    .a4-page p.no-indent {
       text-indent: 0;
     }
 
-    .a4-body h1.sec-primary {
+    .a4-page h1,
+    .a4-page h2,
+    .a4-page h3 {
+      margin-top: var(--heading-top);
+      margin-bottom: 6pt;
+      text-align: left;
+      text-indent: 0;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    .a4-page h1 {
       font-size: 12pt;
       font-weight: bold;
       text-transform: uppercase;
-      margin-top: var(--heading-top);
-      margin-bottom: 10pt;
-      line-height: 1.2;
+    }
+
+    .a4-page h2 {
+      font-size: 12pt;
+      font-weight: bold;
+    }
+
+    .a4-page h3 {
+      font-size: 12pt;
+      font-weight: bold;
+      font-style: italic;
+    }
+
+    .a4-quote {
+      margin-top: var(--block-margin);
+      margin-bottom: var(--block-margin);
+      margin-left: 4cm;
+      font-size: 10pt;
+      line-height: 1.0;
+      text-align: justify;
       text-indent: 0;
     }
 
-    .a4-body h2.sec-secondary {
-      font-size: 12pt;
-      font-weight: bold;
-      margin-top: calc(var(--heading-top) * 0.8);
-      margin-bottom: 8pt;
-      line-height: 1.2;
+    .a4-eq-block,
+    .a4-fig-block {
+      margin-top: var(--block-margin);
+      margin-bottom: var(--block-margin);
+      text-align: center;
       text-indent: 0;
     }
 
-    .a4-body ul, .a4-body ol {
-      line-height: var(--line-height);
-      margin-bottom: var(--para-spacing);
-      padding-left: 1.5cm;
+    .a4-fig-block img {
+      max-width: 100%;
+      max-height: 85mm;
+      object-fit: contain;
+      display: inline-block;
     }
 
-    .a4-body li {
-      margin-bottom: calc(var(--para-spacing) * 0.6);
-      text-align: justify;
+    .page-break {
+      page-break-before: always;
+      break-before: page;
     }
 
-    .eq-block {
-      margin: var(--block-margin) 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .eq-formula {
-      flex: 1;
-      text-align: center;
-      overflow-x: auto;
-    }
-
-    .eq-num {
-      min-width: 42px;
-      text-align: right;
-      font-size: 12pt;
-    }
-
-    .fig-block {
-      margin: var(--block-margin) auto;
-      text-align: center;
-      page-break-inside: avoid;
-    }
-
-    .fig-caption {
-      font-size: 10pt;
-      line-height: 1.2;
-      margin-bottom: 6pt;
-      font-weight: bold;
-    }
-
-    .fig-source {
-      font-size: 10pt;
-      line-height: 1.2;
-      margin-top: 6pt;
-    }
-
-    .quote-long {
-      margin: var(--block-margin) 0 var(--block-margin) 4cm;
-      font-size: 10pt;
-      line-height: 1.15;
-      text-align: justify;
-      text-indent: 0 !important;
-    }
-
-    .dot-leader-row {
-      display: flex;
-      align-items: baseline;
-      margin-bottom: 4pt;
-      line-height: 1.3;
-    }
-
-    .dot-leader-dots {
-      flex: 1;
-      border-bottom: 1px dotted #333;
-      margin: 0 6px;
+    .crest-img {
+      height: var(--crest-height);
+      width: auto;
+      display: inline-block;
+      object-fit: contain;
     }
 
     @media print {
@@ -148,653 +126,994 @@
       }
       #preview-pane {
         width: 100% !important;
-        padding: 0 !important;
+        height: auto !important;
         overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
       }
       .a4-page {
         box-shadow: none !important;
         margin: 0 !important;
-        width: 100% !important;
-        min-height: auto !important;
-        page-break-after: always;
-      }
-      .a4-page:last-child {
-        page-break-after: auto;
+        width: 210mm;
+        min-height: 297mm;
       }
     }
   </style>
 </head>
-<body class="h-screen flex flex-col overflow-hidden">
-
-  <!-- Barra Superior -->
-  <header class="no-print bg-slate-900 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow z-10">
-    <div class="flex items-center gap-2.5">
-      <div class="w-8 h-8 rounded bg-blue-600 flex items-center justify-center font-bold text-sm">UFPA</div>
-      <div>
-        <h1 class="font-semibold text-sm leading-tight">EngDoc Studio — Relatórios PPGEC / ABNT</h1>
-        <p class="text-[11px] text-slate-400">Edição estruturada em tempo real • Sem marca d'água</p>
+<body class="bg-slate-100 text-slate-900">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top bar -->
+    <header class="no-print bg-slate-950 text-white px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded bg-blue-700 flex items-center justify-center font-bold text-sm tracking-wide">
+          UFPA
+        </div>
+        <div>
+          <div class="font-semibold text-base leading-tight">EngDoc Studio — Relatórios PPGEC / ABNT</div>
+          <div class="text-xs text-slate-400">Edição estruturada em tempo real • Sem marca d'água</div>
+        </div>
       </div>
-    </div>
 
-    <div class="flex flex-wrap items-center gap-1.5 text-xs">
-      <button onclick="resetToBlank()" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700">Novo em Branco</button>
-      <button onclick="loadSampleReport()" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700">Carregar Relatório 02</button>
-      <button onclick="exportJSON()" class="px-2.5 py-1.5 rounded bg-emerald-700 hover:bg-emerald-600 font-medium">Salvar JSON</button>
-      <label class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 cursor-pointer">
-        Abrir JSON
-        <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
-      </label>
-      <button onclick="exportLaTeX()" class="px-2.5 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 font-medium">Exportar .TEX</button>
-      <button onclick="window.print()" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-500 font-semibold">PDF / Imprimir</button>
-    </div>
-  </header>
-
-  <!-- Área Principal Dividida -->
-  <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
-
-    <!-- Painel Esquerdo: Formulário e Ferramentas -->
-    <aside class="no-print w-full lg:w-[460px] xl:w-[500px] bg-white border-r border-slate-200 flex flex-col h-full">
-      <!-- Abas -->
-      <nav class="grid grid-cols-4 border-b border-slate-200 bg-slate-50 text-xs font-medium">
-        <button onclick="switchTab('tab-capa')" id="btn-tab-capa" class="tab-btn py-2.5 px-2 border-b-2 border-blue-600 text-blue-700 bg-white">1. Capa & Layout</button>
-        <button onclick="switchTab('tab-intro')" id="btn-tab-intro" class="tab-btn py-2.5 px-2 border-b-2 border-transparent text-slate-600 hover:text-slate-900">2. Introdução</button>
-        <button onclick="switchTab('tab-sec')" id="btn-tab-sec" class="tab-btn py-2.5 px-2 border-b-2 border-transparent text-slate-600 hover:text-slate-900">3. Seções & Eq.</button>
-        <button onclick="switchTab('tab-fim')" id="btn-tab-fim" class="tab-btn py-2.5 px-2 border-b-2 border-transparent text-slate-600 hover:text-slate-900">4. Conclusão & Ref.</button>
-      </nav>
-
-      <!-- Conteúdo das Abas -->
-      <div class="flex-1 overflow-y-auto p-4 space-y-4 text-sm">
-
-        <!-- ABA 1: CAPA, BRASÃO E ESPAÇAMENTO -->
-        <div id="tab-capa" class="tab-panel space-y-4">
-
-          <!-- Bloco Brasão UFPA -->
-          <div class="p-3 rounded-lg border border-blue-200 bg-blue-50/50 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="font-semibold text-blue-950 text-xs uppercase tracking-wide">Brasão da UFPA</span>
-              <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer">
-                <input type="checkbox" id="showCrestCover" checked onchange="updateState()" class="rounded text-blue-600" />
-                Exibir na Capa
-              </label>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <label class="inline-flex items-center gap-1.5 text-slate-700 cursor-pointer">
-                <input type="checkbox" id="showCrestTitlePage" onchange="updateState()" class="rounded text-blue-600" />
-                Exibir na Folha de Rosto
-              </label>
-
-              <div class="flex items-center gap-1.5">
-                <span>Altura:</span>
-                <input type="range" id="crestHeight" min="15" max="42" value="24" oninput="updateState()" class="w-20" />
-                <span id="crestHeightVal" class="font-mono text-[11px] w-9">24mm</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2 pt-1">
-              <label class="px-2.5 py-1 rounded bg-white border border-slate-300 hover:bg-slate-50 text-xs cursor-pointer font-medium">
-                Carregar PNG/SVG oficial
-                <input type="file" accept="image/*" onchange="uploadCrest(event)" class="hidden" />
-              </label>
-              <button onclick="resetCrest()" class="text-xs text-slate-500 hover:text-slate-800 underline">Usar brasão padrão</button>
-            </div>
-          </div>
-
-          <!-- Ferramenta de Espaçamento e Diagramação -->
-          <div class="p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="font-semibold text-slate-800 text-xs uppercase tracking-wide">Espaçamento & Diagramação</span>
-              <div class="flex gap-1">
-                <button onclick="applyPresetSpacing('abnt')" class="px-2 py-0.5 text-[11px] rounded bg-blue-600 text-white hover:bg-blue-500">Padrão ABNT</button>
-                <button onclick="applyPresetSpacing('compact')" class="px-2 py-0.5 text-[11px] rounded bg-slate-200 text-slate-700 hover:bg-slate-300">Compacto</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 gap-2.5 text-xs">
-              <div>
-                <div class="flex justify-between mb-0.5">
-                  <span class="text-slate-600">Entrelinhas do texto</span>
-                  <span id="val-lineHeight" class="font-mono font-semibold text-slate-800">1.50</span>
-                </div>
-                <input type="range" id="sp-lineHeight" min="1.0" max="2.0" step="0.05" value="1.5" oninput="updateSpacing()" class="w-full" />
-              </div>
-
-              <div>
-                <div class="flex justify-between mb-0.5">
-                  <span class="text-slate-600">Espaço entre parágrafos</span>
-                  <span id="val-paraSpacing" class="font-mono font-semibold text-slate-800">6 pt</span>
-                </div>
-                <input type="range" id="sp-paraSpacing" min="0" max="18" step="1" value="6" oninput="updateSpacing()" class="w-full" />
-              </div>
-
-              <div>
-                <div class="flex justify-between mb-0.5">
-                  <span class="text-slate-600">Recuo da 1ª linha do parágrafo</span>
-                  <span id="val-firstIndent" class="font-mono font-semibold text-slate-800">1.25 cm</span>
-                </div>
-                <input type="range" id="sp-firstIndent" min="0" max="2.5" step="0.25" value="1.25" oninput="updateSpacing()" class="w-full" />
-              </div>
-
-              <div>
-                <div class="flex justify-between mb-0.5">
-                  <span class="text-slate-600">Espaço antes dos títulos</span>
-                  <span id="val-headingTop" class="font-mono font-semibold text-slate-800">18 pt</span>
-                </div>
-                <input type="range" id="sp-headingTop" min="8" max="32" step="2" value="18" oninput="updateSpacing()" class="w-full" />
-              </div>
-
-              <div>
-                <div class="flex justify-between mb-0.5">
-                  <span class="text-slate-600">Margem de equações e figuras</span>
-                  <span id="val-blockMargin" class="font-mono font-semibold text-slate-800">12 pt</span>
-                </div>
-                <input type="range" id="sp-blockMargin" min="6" max="26" step="2" value="12" oninput="updateSpacing()" class="w-full" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Dados Institucionais -->
-          <div class="space-y-2.5">
-            <h3 class="font-semibold text-xs uppercase tracking-wide text-slate-500">Identificação Institucional</h3>
-            <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">Instituição</label>
-              <input type="text" id="instituicao" oninput="updateState()" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs" />
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="block text-xs font-medium text-slate-700 mb-1">Unidade / Instituto</label>
-                <input type="text" id="unidade" oninput="updateState()" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-700 mb-1">Programa / Curso</label>
-                <input type="text" id="programa" oninput="updateState()" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs" />
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">Nome Completo do Autor</label>
-              <input type="text" id="autor" oninput="updateState()" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs" />
-            </div>
-            <div class="grid grid-cols-3 gap-2">
-              <div>
-                <label class="block text-xs font-medium text-slate-700 mb-1">Nº Relatório</label>
-                <input type="text" id="numeroRelatorio" oninput="updateState()" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs" />
-              </div>
-              <div class="col-span-2">
-                <label class="block text-xs font-medium text-slate-700 mb-1">Disciplina</label>
-                <input type="text" id="disciplina" oninput="updateState()" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs" />
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">Título do Relatório</label>
-              <input type="text" id="titulo" oninput="updateState()" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">Subtítulo / Tema Específico</label>
-              <input type="text" id="subtitulo" oninput="updateState()" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs" />
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="block text-xs font-medium text-slate-700 mb-1">Docente</label>
-                <input type="text" id="docente" oninput="updateState()" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-700 mb-1">Local e Ano</label>
-                <input type="text" id="localAno" oninput="updateState()" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs" />
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">Data por extenso (Folha de Rosto)</label>
-              <input type="text" id="dataExtenso" oninput="updateState()" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs" />
-            </div>
-            <div class="flex items-center gap-4 pt-1 text-xs">
-              <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                <input type="checkbox" id="includeFolhaRosto" checked onchange="updateState()" />
-                Incluir Folha de Rosto
-              </label>
-              <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                <input type="checkbox" id="includeSumario" checked onchange="updateState()" />
-                Incluir Sumário
-              </label>
-            </div>
-          </div>
-        </div>
-
-        <!-- ABA 2: INTRODUÇÃO -->
-        <div id="tab-intro" class="tab-panel hidden space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold text-xs uppercase tracking-wide text-slate-600">1. Introdução</h3>
-            <span class="text-[11px] text-slate-400">Separe parágrafos com uma linha em branco</span>
-          </div>
-          <textarea id="introducao" rows="10" oninput="updateState()" class="w-full border border-slate-300 rounded p-2.5 text-xs leading-relaxed" placeholder="Escreva os parágrafos da introdução..."></textarea>
-
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">Citação Direta Longa (Opcional — recuo ABNT 4 cm)</label>
-            <textarea id="citacaoLonga" rows="4" oninput="updateState()" class="w-full border border-slate-300 rounded p-2.5 text-xs leading-relaxed" placeholder="Ex.: Conforme destaca Timoshenko (1981)..."></textarea>
-          </div>
-        </div>
-
-        <!-- ABA 3: DESENVOLVIMENTO, EQUAÇÕES E FIGURAS -->
-        <div id="tab-sec" class="tab-panel hidden space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold text-xs uppercase tracking-wide text-slate-600">Seções Técnicas</h3>
-            <button onclick="addSection()" class="px-2.5 py-1 rounded bg-blue-600 text-white text-xs font-medium hover:bg-blue-500">+ Nova Seção</button>
-          </div>
-
-          <!-- Teclado Rápido LaTeX -->
-          <div class="p-2 rounded bg-slate-100 border border-slate-200">
-            <div class="text-[10px] font-semibold text-slate-500 uppercase mb-1">Atalhos LaTeX (clique para copiar)</div>
-            <div class="flex flex-wrap gap-1 text-xs font-mono">
-              <button onclick="copySnippet('\\sigma_{xx}')" class="px-1.5 py-0.5 bg-white border rounded hover:bg-blue-50">σ_xx</button>
-              <button onclick="copySnippet('\\varepsilon_{xx} = \\frac{\\partial u}{\\partial x}')" class="px-1.5 py-0.5 bg-white border rounded hover:bg-blue-50">ε_xx</button>
-              <button onclick="copySnippet('\\gamma_{xy} = \\frac{\\partial v}{\\partial x} + \\frac{\\partial u}{\\partial y}')" class="px-1.5 py-0.5 bg-white border rounded hover:bg-blue-50">γ_xy</button>
-              <button onclick="copySnippet('\\tau_{xy}')" class="px-1.5 py-0.5 bg-white border rounded hover:bg-blue-50">τ_xy</button>
-              <button onclick="copySnippet('\\nu')" class="px-1.5 py-0.5 bg-white border rounded hover:bg-blue-50">ν</button>
-              <button onclick="copySnippet('G = \\frac{E}{2(1+\\nu)}')" class="px-1.5 py-0.5 bg-white border rounded hover:bg-blue-50">G = E/2(1+ν)</button>
-              <button onclick="copySnippet('\\frac{\\partial }{\\partial x}')" class="px-1.5 py-0.5 bg-white border rounded hover:bg-blue-50">∂/∂x</button>
-              <button onclick="copySnippet('\\sum_{i=1}^{n}')" class="px-1.5 py-0.5 bg-white border rounded hover:bg-blue-50">Σ</button>
-              <button onclick="copySnippet('\\int_{a}^{b}')" class="px-1.5 py-0.5 bg-white border rounded hover:bg-blue-50">∫</button>
-            </div>
-          </div>
-
-          <div id="sections-container" class="space-y-4"></div>
-        </div>
-
-        <!-- ABA 4: ANÁLISE CRÍTICA, CONCLUSÃO E REFERÊNCIAS -->
-        <div id="tab-fim" class="tab-panel hidden space-y-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Análise Crítica e Aplicação na Engenharia Civil</label>
-            <textarea id="analiseCritica" rows="6" oninput="updateState()" class="w-full border border-slate-300 rounded p-2.5 text-xs leading-relaxed"></textarea>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Conclusão</label>
-            <textarea id="conclusao" rows="5" oninput="updateState()" class="w-full border border-slate-300 rounded p-2.5 text-xs leading-relaxed"></textarea>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Referências Bibliográficas (ABNT — uma por linha)</label>
-            <textarea id="referencias" rows="6" oninput="updateState()" class="w-full border border-slate-300 rounded p-2.5 text-xs leading-relaxed"></textarea>
-          </div>
-        </div>
-
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="resetBlank()" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-medium border border-slate-700">
+          Novo em Branco
+        </button>
+        <button type="button" onclick="loadSampleReport()" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-medium border border-slate-700">
+          Carregar Relatório 02
+        </button>
+        <button type="button" onclick="exportJSON()" class="px-3 py-1.5 rounded bg-emerald-700 hover:bg-emerald-600 text-xs font-medium">
+          Salvar JSON
+        </button>
+        <label class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-medium border border-slate-700 cursor-pointer">
+          Abrir JSON
+          <input type="file" id="json-input" accept=".json,application/json" class="hidden" onchange="importJSON(event)" />
+        </label>
+        <button type="button" onclick="exportTex()" class="px-3 py-1.5 rounded bg-violet-700 hover:bg-violet-600 text-xs font-medium">
+          Exportar .TEX
+        </button>
+        <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-xs font-medium">
+          PDF / Imprimir
+        </button>
       </div>
-    </aside>
+    </header>
 
-    <!-- Painel Direito: Pré-visualização A4 ao Vivo -->
-    <section id="preview-pane" class="flex-1 overflow-y-auto p-4 md:p-8 bg-slate-200/80">
-      <div id="document-output"></div>
-    </section>
+    <!-- Main workspace -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
+      <!-- Editor panel -->
+      <aside class="no-print lg:col-span-5 bg-white border-r border-slate-200 flex flex-col max-h-[calc(100vh-64px)]">
+        <!-- Tabs -->
+        <nav class="flex border-b border-slate-200 bg-slate-50 text-xs font-medium overflow-x-auto">
+          <button type="button" id="tab-1" onclick="switchTab(1)" class="tab-btn px-3.5 py-3 border-b-2 border-blue-600 text-blue-700 bg-white whitespace-nowrap">
+            1. Capa &amp; Layout
+          </button>
+          <button type="button" id="tab-2" onclick="switchTab(2)" class="tab-btn px-3.5 py-3 border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">
+            2. Introdução
+          </button>
+          <button type="button" id="tab-3" onclick="switchTab(3)" class="tab-btn px-3.5 py-3 border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">
+            3. Seções &amp; Eq.
+          </button>
+          <button type="button" id="tab-4" onclick="switchTab(4)" class="tab-btn px-3.5 py-3 border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap">
+            4. Conclusão &amp; Ref.
+          </button>
+        </nav>
 
-  </main>
+        <!-- Tab bodies -->
+        <div class="p-4 overflow-y-auto space-y-5 flex-1">
+          <!-- TAB 1 -->
+          <section id="panel-1" class="space-y-4">
+            <div class="rounded-lg border border-blue-100 bg-blue-50/50 p-3.5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-900">Brasão da UFPA</span>
+                <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-800 cursor-pointer">
+                  <input type="checkbox" id="show-crest-cover" onchange="updateStateFromUI()" class="rounded border-slate-300 text-blue-600" />
+                  Exibir na Capa
+                </label>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer">
+                  <input type="checkbox" id="show-crest-titlepage" onchange="updateStateFromUI()" class="rounded border-slate-300 text-blue-600" />
+                  Exibir na Folha de Rosto
+                </label>
+
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="text-slate-600">Altura:</span>
+                  <input type="range" id="crest-height" min="15" max="42" step="1" oninput="updateStateFromUI()" class="w-24 accent-blue-600" />
+                  <span id="crest-height-val" class="font-semibold w-10 text-right">24mm</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <label class="px-2.5 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-50 text-xs font-medium cursor-pointer">
+                  Carregar PNG/SVG oficial
+                  <input type="file" id="crest-upload" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="hidden" onchange="handleCrestUpload(event)" />
+                </label>
+                <button type="button" onclick="resetCrest()" class="text-xs text-blue-700 hover:underline">
+                  Usar brasão padrão
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-lg border border-slate-200 p-3.5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Espaçamento &amp; Diagramação</span>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="applyPreset('abnt')" class="px-2.5 py-1 rounded bg-blue-600 text-white text-xs font-medium">
+                    Padrão ABNT
+                  </button>
+                  <button type="button" onclick="applyPreset('compact')" class="px-2.5 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-medium">
+                    Compacto
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span>Entrelinhas do texto</span>
+                  <strong id="val-line-height">1.50</strong>
+                </div>
+                <input type="range" id="line-height" min="1.0" max="2.0" step="0.05" oninput="updateStateFromUI()" class="w-full accent-blue-600" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span>Espaço entre parágrafos</span>
+                  <strong id="val-para-spacing">6 pt</strong>
+                </div>
+                <input type="range" id="para-spacing" min="0" max="18" step="1" oninput="updateStateFromUI()" class="w-full accent-blue-600" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span>Recuo da 1ª linha do parágrafo</span>
+                  <strong id="val-first-indent">1.25 cm</strong>
+                </div>
+                <input type="range" id="first-indent" min="0" max="2.5" step="0.05" oninput="updateStateFromUI()" class="w-full accent-blue-600" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span>Espaço antes dos títulos</span>
+                  <strong id="val-heading-top">18 pt</strong>
+                </div>
+                <input type="range" id="heading-top" min="6" max="30" step="2" oninput="updateStateFromUI()" class="w-full accent-blue-600" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span>Margem de equações e figuras</span>
+                  <strong id="val-block-margin">12 pt</strong>
+                </div>
+                <input type="range" id="block-margin" min="4" max="24" step="2" oninput="updateStateFromUI()" class="w-full accent-blue-600" />
+              </div>
+
+              <div class="flex flex-wrap gap-4 pt-1 text-xs">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" id="include-title-page" onchange="updateStateFromUI()" class="rounded border-slate-300 text-blue-600" />
+                  Incluir Folha de Rosto
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" id="include-toc" onchange="updateStateFromUI()" class="rounded border-slate-300 text-blue-600" />
+                  Incluir Sumário
+                </label>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Identificação Institucional</div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Instituição</label>
+                <input type="text" id="institution" oninput="updateStateFromUI()" class="w-full rounded border border-slate-300 px-3 py-1.5 text-sm" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium mb-1">Unidade / Instituto</label>
+                  <input type="text" id="unit" oninput="updateStateFromUI()" class="w-full rounded border border-slate-300 px-3 py-1.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium mb-1">Programa / Curso</label>
+                  <input type="text" id="program" oninput="updateStateFromUI()" class="w-full rounded border border-slate-300 px-3 py-1.5 text-sm" />
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Dados do Relatório &amp; Autoria</div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Autor(es)</label>
+                <input type="text" id="author" oninput="updateStateFromUI()" class="w-full rounded border border-slate-300 px-3 py-1.5 text-sm" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-medium mb-1">Nº do Relatório</label>
+                  <input type="text" id="report-number" oninput="updateStateFromUI()" class="w-full rounded border border-slate-300 px-3 py-1.5 text-sm" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-medium mb-1">Título Principal</label>
+                  <input type="text" id="title" oninput="updateStateFromUI()" class="w-full rounded border border-slate-300 px-3 py-1.5 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Subtítulo</label>
+                <input type="text" id="subtitle" oninput="updateStateFromUI()" class="w-full rounded border border-slate-300 px-3 py-1.5 text-sm" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium mb-1">Disciplina</label>
+                  <input type="text" id="subject" oninput="updateStateFromUI()" class="w-full rounded border border-slate-300 px-3 py-1.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium mb-1">Docente / Orientador</label>
+                  <input type="text" id="professor" oninput="updateStateFromUI()" class="w-full rounded border border-slate-300 px-3 py-1.5 text-sm" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium mb-1">Local e Ano</label>
+                  <input type="text" id="location-year" oninput="updateStateFromUI()" class="w-full rounded border border-slate-300 px-3 py-1.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium mb-1">Data por Extenso</label>
+                  <input type="text" id="date-full" oninput="updateStateFromUI()" class="w-full rounded border border-slate-300 px-3 py-1.5 text-sm" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2 -->
+          <section id="panel-2" class="hidden space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+                Texto da Introdução
+              </label>
+              <p class="text-xs text-slate-500 mb-2">
+                Separe parágrafos com uma linha em branco. Linhas iniciadas com <code>- </code> ou <code>• </code> viram itens sem recuo.
+              </p>
+              <textarea id="intro-text" rows="10" oninput="updateStateFromUI()" class="w-full rounded border border-slate-300 p-3 text-sm font-mono"></textarea>
+            </div>
+
+            <div class="rounded-lg border border-slate-200 p-3 space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Citação Direta Longa (&gt; 3 linhas — ABNT)</div>
+              <textarea id="long-quote" rows="4" oninput="updateStateFromUI()" class="w-full rounded border border-slate-300 p-2.5 text-xs"></textarea>
+              <input type="text" id="quote-source" oninput="updateStateFromUI()" placeholder="Fonte da citação (ex.: TIMOSHENKO, 1970, p. 18)" class="w-full rounded border border-slate-300 px-3 py-1.5 text-xs" />
+            </div>
+          </section>
+
+          <!-- TAB 3 -->
+          <section id="panel-3" class="hidden space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Seções Técnicas</span>
+              <button type="button" onclick="addSection()" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium">
+                + Nova Seção
+              </button>
+            </div>
+            <div id="sections-editor" class="space-y-3"></div>
+
+            <div class="rounded-lg border border-slate-200 p-3 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Equações em LaTeX</span>
+                <div class="flex gap-1">
+                  <button type="button" onclick="insertEqSnippet('\\sigma_{ij} = \\lambda \\varepsilon_{kk} \\delta_{ij} + 2\\mu \\varepsilon_{ij}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-xs">Hooke</button>
+                  <button type="button" onclick="insertEqSnippet('\\varepsilon_x = \\frac{\\partial u}{\\partial x}, \\quad \\gamma_{xy} = \\frac{\\partial u}{\\partial y} + \\frac{\\partial v}{\\partial x}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-xs">Deformação</button>
+                </div>
+              </div>
+              <textarea id="equations-raw" rows="4" oninput="updateStateFromUI()" placeholder="Uma equação LaTeX por linha" class="w-full rounded border border-slate-300 p-2.5 text-xs font-mono"></textarea>
+            </div>
+
+            <div class="rounded-lg border border-slate-200 p-3 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Figuras</span>
+                <button type="button" onclick="addFigure()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium">
+                  + Adicionar Figura
+                </button>
+              </div>
+              <div id="figures-editor" class="space-y-3"></div>
+            </div>
+          </section>
+
+          <!-- TAB 4 -->
+          <section id="panel-4" class="hidden space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Análise Crítica</label>
+              <textarea id="critical-analysis" rows="5" oninput="updateStateFromUI()" class="w-full rounded border border-slate-300 p-3 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Conclusão</label>
+              <textarea id="conclusion" rows="5" oninput="updateStateFromUI()" class="w-full rounded border border-slate-300 p-3 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Referências (uma por linha)</label>
+              <textarea id="references-raw" rows="6" oninput="updateStateFromUI()" class="w-full rounded border border-slate-300 p-3 text-xs"></textarea>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- A4 Preview pane -->
+      <main id="preview-pane" class="lg:col-span-7 bg-slate-300/80 p-6 overflow-y-auto max-h-[calc(100vh-64px)]">
+        <div id="document-output"></div>
+      </main>
+    </div>
+  </div>
 
   <script>
-    // Brasão vetorial estilizado da UFPA
-    const DEFAULT_CREST_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210">
-        <defs>
-          <linearGradient id="shieldBg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1e3a8a"/>
-            <stop offset="100%" stop-color="#1d4ed8"/>
-          </linearGradient>
-        </defs>
-        <path d="M25,18 H155 V105 C155,152 90,185 90,185 C90,185 25,152 25,105 Z" fill="url(#shieldBg)" stroke="#b45309" stroke-width="5"/>
-        <path d="M32,25 H148 V103 C148,145 90,176 90,176 C90,176 32,145 32,103 Z" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
-        <!-- Faixa diagonal -->
-        <polygon points="32,45 148,118 148,136 32,63" fill="#dc2626"/>
-        <polygon points="32,51 148,124 148,130 32,57" fill="#ffffff"/>
-        <!-- Cruzeiro do Sul -->
-        <circle cx="118" cy="48" r="3" fill="#ffffff"/>
-        <circle cx="118" cy="72" r="3.5" fill="#ffffff"/>
-        <circle cx="106" cy="59" r="2.8" fill="#ffffff"/>
-        <circle cx="130" cy="59" r="2.8" fill="#ffffff"/>
-        <circle cx="123" cy="65" r="2" fill="#ffffff"/>
-        <!-- Floresta e Rio -->
-        <path d="M35,112 Q62,100 90,112 T145,112 L145,135 L35,135 Z" fill="#15803d"/>
-        <path d="M38,132 Q90,122 142,132 L134,152 Q90,168 46,152 Z" fill="#0284c7"/>
-        <!-- Livro aberto -->
-        <path d="M62,138 Q76,133 90,140 Q104,133 118,138 L118,156 Q104,151 90,158 Q76,151 62,156 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
-        <line x1="90" y1="140" x2="90" y2="158" stroke="#1e293b" stroke-width="1.5"/>
-        <!-- Listel -->
-        <rect x="14" y="182" width="152" height="20" rx="4" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2"/>
-        <text x="90" y="195" font-family="Times New Roman, serif" font-size="9.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">UNIVERSIDADE FEDERAL DO PARÁ</text>
-      </svg>
-    `);
+    const STORAGE_KEY = 'engdoc_studio_ufpa_state_v1';
 
-    const SAMPLE_DATA = {
-      instituicao: "UNIVERSIDADE FEDERAL DO PARÁ - UFPA",
-      unidade: "INSTITUTO DE TECNOLOGIA",
-      programa: "PROGRAMA DE PÓS-GRADUAÇÃO EM ENGENHARIA CIVIL",
-      autor: "ANTONIO CARLOS MONTEIRO AMORAS JUNIOR",
-      numeroRelatorio: "RELATÓRIO 02",
-      titulo: "INTRODUÇÃO À TEORIA DA ELASTICIDADE",
-      subtitulo: "COMPONENTE DE DEFORMAÇÃO",
-      disciplina: "Teoria da Elasticidade",
-      docente: "Prof. Dr. Bernardo Nunes de Moraes Neto",
-      localAno: "BELÉM - PA\n2026",
-      dataExtenso: "Belém-PA, 17 de setembro de 2026.",
-      showCrestCover: true,
-      showCrestTitlePage: false,
-      crestHeight: 24,
-      crestDataUrl: DEFAULT_CREST_SVG,
-      includeFolhaRosto: true,
-      includeSumario: true,
-      spacing: {
-        lineHeight: 1.5,
-        paraSpacing: 6,
-        firstIndent: 1.25,
-        headingTop: 18,
-        blockMargin: 12
-      },
-      introducao: "Diante da introdução realizada no primeiro relatório sobre os fundamentos da Teoria da Elasticidade e de posse das definições iniciais que serão cruciais para o decorrer da disciplina, estrutura-se o presente estudo sobre o estado de deformação dos meios contínuos.",
-      citacaoLonga: "Durante a deformação de um corpo na Teoria da Elasticidade, as forças exteriores e interiores produzem deslocamentos nas partículas ou moléculas até que o equilíbrio estático seja plenamente atingido (TIMOSHENKO, 1981).",
-      sections: [
-        {
-          id: 1,
-          number: "2",
-          title: "RELAÇÃO ENTRE DESLOCAMENTO E DEFORMAÇÃO",
-          level: 1,
-          text: "Considerando a hipótese pontual de um meio contínuo e promovendo o deslocamento de um ponto material P nas três direções paralelas aos eixos cartesianos x, y e z, adotam-se as seguintes hipóteses fundamentais:\n• O corpo não apresenta movimento de corpo rígido, ou seja, avalia-se exclusivamente a parcela de deslocamento que gera deformação;\n• Consideram-se apenas pequenas deformações (regime geometricamente linear);\n• Os deslocamentos são decompostos nas componentes contínuas u, v e w, paralelas aos eixos x, y e z, respectivamente.",
-          equations: [
-            "u_A = u + \\frac{\\partial u}{\\partial x} dx",
-            "\\varepsilon_{xx} = \\frac{dx' - dx}{dx} = \\frac{\\partial u}{\\partial x}"
-          ],
-          figureTitle: "",
-          figureSource: "",
-          figureDataUrl: ""
+    const DEFAULT_CREST_SVG =
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+        <path d="M60 6 L108 24 L98 92 C92 115 76 128 60 134 C44 128 28 115 22 92 L12 24 Z" fill="#0f2c59" stroke="#c59b27" stroke-width="4"/>
+        <circle cx="60" cy="64" r="26" fill="none" stroke="#f8fafc" stroke-width="2.5"/>
+        <text x="60" y="69" text-anchor="middle" fill="#ffffff" font-family="Times New Roman, serif" font-weight="bold" font-size="18">UFPA</text>
+        <text x="60" y="106" text-anchor="middle" fill="#fde68a" font-family="Arial, sans-serif" font-weight="bold" font-size="11">PPGEC</text>
+      </svg>`);
+
+    function createSampleState() {
+      return {
+        layout: {
+          lineHeight: 1.5,
+          paraSpacing: 6,
+          firstIndent: 1.25,
+          headingTop: 18,
+          blockMargin: 12,
+          includeTitlePage: true,
+          includeToc: true,
+          showCrestCover: true,
+          showCrestTitlePage: false,
+          crestHeight: 24,
+          crestSrc: DEFAULT_CREST_SVG
         },
-        {
-          id: 2,
-          number: "2.1",
-          title: "Extensão para as direções ortogonais",
-          level: 2,
-          text: "De forma análoga à dedução por expansão em Série de Taylor truncada na primeira ordem ao longo do eixo x, obtêm-se as deformações específicas normais nas direções y e z.",
-          equations: [
-            "\\varepsilon_{yy} = \\frac{\\partial v}{\\partial y} \\quad ; \\quad \\varepsilon_{zz} = \\frac{\\partial w}{\\partial z}"
-          ],
-          figureTitle: "",
-          figureSource: "",
-          figureDataUrl: ""
+        meta: {
+          institution: 'UNIVERSIDADE FEDERAL DO PARÁ',
+          unit: 'Instituto de Tecnologia (ITEC)',
+          program: 'Programa de Pós-Graduação em Engenharia Civil (PPGEC)',
+          author: 'ANTONIO CARLOS MONTEIRO AMORAS JUNIOR',
+          reportNumber: '02',
+          title: 'INTRODUÇÃO À TEORIA DA ELASTICIDADE',
+          subtitle: 'Componentes de Deformação e Relações Constitutivas',
+          subject: 'Teoria da Elasticidade',
+          professor: 'Docente Responsável — PPGEC / UFPA',
+          locationYear: 'Belém — 2026',
+          dateFull: 'Belém, 04 de dezembro de 2026'
         },
-        {
-          id: 3,
-          number: "3",
-          title: "DEFORMAÇÕES ANGULARES E TENSOR DE DEFORMAÇÕES",
-          level: 1,
-          text: "Enquanto as deformações específicas normais medem a variação relativa de comprimento de segmentos infinitesimais, a deformação angular (ou distorção) mede a variação da ortogonalidade entre faces inicialmente perpendiculares do elemento.",
-          equations: [
-            "\\gamma_{xy} = \\gamma_{PA} + \\gamma_{PB} = \\frac{\\partial v}{\\partial x} + \\frac{\\partial u}{\\partial y}",
-            "\\gamma_{xz} = \\frac{\\partial w}{\\partial x} + \\frac{\\partial u}{\\partial z} \\quad ; \\quad \\gamma_{yz} = \\frac{\\partial w}{\\partial y} + \\frac{\\partial v}{\\partial z}"
-          ],
-          figureTitle: "",
-          figureSource: "",
-          figureDataUrl: ""
+        introText:
+          'Este relatório técnico apresenta a formulação cinemática básica das deformações infinitesimais em meios contínuos elásticos, com ênfase nas componentes normais e distorcionais e em sua aplicação à análise estrutural.\n\nA compreensão precisa do campo de deslocamentos e do tensor de deformação é etapa fundamental para o estabelecimento das equações de compatibilidade e das relações tensão-deformação.',
+        longQuote:
+          'Quando um corpo elástico é submetido a forças externas, cada ponto material sofre um deslocamento que pode ser decomposto em translação rígida, rotação rígida e deformação pura, sendo esta última responsável pelo surgimento de tensões internas.',
+        quoteSource: 'TIMOSHENKO, S. P.; GOODIER, J. N. Theory of Elasticity. 3. ed. New York: McGraw-Hill, 1970.',
+        sections: [
+          {
+            id: 'sec-1',
+            heading: 'COMPONENTES DE DEFORMAÇÃO',
+            body: 'Considere um elemento infinitesimal de dimensões dx, dy e dz em torno de um ponto P(x, y, z). As deformações específicas normais ao longo dos eixos coordenados associam-se às derivadas parciais das componentes de deslocamento u, v e w.\n\nAs deformações angulares (distorções) expressam a variação dos ângulos originalmente retos entre os eixos cartesianos durante o carregamento.'
+          },
+          {
+            id: 'sec-2',
+            heading: 'RELAÇÕES CONSTITUTIVAS ISOTRÓPICAS',
+            body: 'Para materiais lineares, homogêneos e isotrópicos no regime elástico, a lei de Hooke generalizada relaciona o tensor de tensões ao tensor de deformações por meio do módulo de elasticidade E e do coeficiente de Poisson ν.'
+          }
+        ],
+        equationsRaw:
+          '\\varepsilon_{xx} = \\frac{\\partial u}{\\partial x}, \\quad \\varepsilon_{yy} = \\frac{\\partial v}{\\partial y}, \\quad \\varepsilon_{zz} = \\frac{\\partial w}{\\partial z}\n\\gamma_{xy} = \\frac{\\partial u}{\\partial y} + \\frac{\\partial v}{\\partial x}',
+        figures: [
+          {
+            id: 'fig-1',
+            caption: 'Elemento infinitesimal deformado no plano xy.',
+            source: 'Elaborado pelo autor (2026).',
+            imageData: ''
+          }
+        ],
+        criticalAnalysis:
+          'A hipótese de pequenas deformações simplifica os termos quadráticos do gradiente de deslocamento e mantém a linearidade geométrica, sendo válida enquanto os gradientes de deslocamento forem muito menores que a unidade.',
+        conclusion:
+          'As componentes de deformação normal e cisalhante fornecem a base cinemática direta para a formulação de elementos finitos e verificações de estados limites em estruturas de engenharia civil.',
+        referencesRaw:
+          'ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 10719: Informação e documentação — Relatório técnico e/ou científico. Rio de Janeiro, 2015.\nASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 6024: Informação e documentação — Numeração progressiva das seções de um documento. Rio de Janeiro, 2012.\nTIMOSHENKO, S. P.; GOODIER, J. N. Theory of Elasticity. 3. ed. New York: McGraw-Hill, 1970.'
+      };
+    }
+
+    function createBlankState() {
+      const base = createSampleState();
+      return {
+        ...base,
+        meta: {
+          ...base.meta,
+          author: '',
+          reportNumber: '',
+          title: '',
+          subtitle: '',
+          subject: '',
+          professor: ''
         },
-        {
-          id: 4,
-          number: "4",
-          title: "LEI DE HOOKE GENERALIZADA E RELAÇÕES CONSTITUTIVAS",
-          level: 1,
-          text: "A Lei de Hooke estabelece a relação linear entre o estado de tensões e o estado de deformações no regime elástico do material. Aplicando o Princípio da Superposição dos Efeitos para um estado triaxial de tensões em material isótropo e elástico linear, obtêm-se as deformações específicas normais totais e as relações entre as constantes elásticas E, G e ν.",
-          equations: [
-            "\\varepsilon_{xx} = \\frac{1}{E}\\left[\\sigma_{xx} - \\nu(\\sigma_{yy} + \\sigma_{zz})\\right]",
-            "\\varepsilon_{yy} = \\frac{1}{E}\\left[\\sigma_{yy} - \\nu(\\sigma_{xx} + \\sigma_{zz})\\right]",
-            "\\varepsilon_{zz} = \\frac{1}{E}\\left[\\sigma_{zz} - \\nu(\\sigma_{xx} + \\sigma_{yy})\\right]",
-            "G = \\frac{E}{2(1 + \\nu)}"
-          ],
-          figureTitle: "",
-          figureSource: "",
-          figureDataUrl: ""
+        introText: '',
+        longQuote: '',
+        quoteSource: '',
+        sections: [{ id: 'sec-1', heading: '', body: '' }],
+        equationsRaw: '',
+        figures: [],
+        criticalAnalysis: '',
+        conclusion: '',
+        referencesRaw: ''
+      };
+    }
+
+    let state = loadInitialState();
+
+    function loadInitialState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.meta) {
+            return {
+              ...createSampleState(),
+              ...parsed,
+              layout: { ...createSampleState().layout, ...(parsed.layout || {}) },
+              meta: { ...createSampleState().meta, ...(parsed.meta || {}) }
+            };
+          }
         }
-      ],
-      analiseCritica: "A dedução das equações cinemáticas de deformação e das relações constitutivas da Lei de Hooke tridimensional consolida a transição da Resistência dos Materiais clássica para a Mecânica dos Meios Contínuos. Na Engenharia Civil, o acoplamento multiaxial regido pelo coeficiente de Poisson é indispensável na análise de blocos de fundação, barragens e elementos estruturais submetidos a estados planos ou tridimensionais de tensão.",
-      conclusao: "A formulação contínua das deformações e a consolidação da Lei de Hooke tridimensional fecham o ciclo fundamental da elasticidade linear. Com o estabelecimento das seis componentes independentes de deformação e sua vinculação direta às seis componentes de tensão por meio das constantes elásticas do material (E, G e ν), obtém-se o sistema constitutivo necessário para a resolução de problemas estruturais complexos.",
-      referencias: "MORAES NETO, Bernardo Nunes de. Teoria da Elasticidade: Seção 1 (Material Didático). Belém: UFPA/PPGEC, 2026.\nTIMOSHENKO, Stephen. Resistência dos materiais. Tradução de Domício Falcão Moreira. Rio de Janeiro: Livros Técnicos e Científicos, 1981. 2 v."
-    };
+      } catch (_) {}
+      const initial = createSampleState();
+      saveState(initial);
+      return initial;
+    }
 
-    let state = JSON.parse(localStorage.getItem('engdoc_ufpa_v3')) || JSON.parse(JSON.stringify(SAMPLE_DATA));
+    function saveState(nextState = state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+      } catch (_) {}
+    }
 
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.querySelectorAll('.tab-btn').forEach(b => {
-        b.classList.remove('border-blue-600', 'text-blue-700', 'bg-white');
-        b.classList.add('border-transparent', 'text-slate-600');
-      });
-      document.getElementById(tabId).classList.remove('hidden');
-      const activeBtn = document.getElementById('btn-' + tabId);
-      activeBtn.classList.add('border-blue-600', 'text-blue-700', 'bg-white');
-      activeBtn.classList.remove('border-transparent', 'text-slate-600');
+    function switchTab(tabNum) {
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`tab-${i}`);
+        const panel = document.getElementById(`panel-${i}`);
+        const active = i === tabNum;
+        btn.className = active
+          ? 'tab-btn px-3.5 py-3 border-b-2 border-blue-600 text-blue-700 bg-white whitespace-nowrap'
+          : 'tab-btn px-3.5 py-3 border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap';
+        panel.classList.toggle('hidden', !active);
+      }
+    }
+
+    function populateUIFromState() {
+      const { layout, meta } = state;
+      document.getElementById('show-crest-cover').checked = !!layout.showCrestCover;
+      document.getElementById('show-crest-titlepage').checked = !!layout.showCrestTitlePage;
+      document.getElementById('crest-height').value = layout.crestHeight;
+      document.getElementById('crest-height-val').textContent = `${layout.crestHeight}mm`;
+
+      document.getElementById('line-height').value = layout.lineHeight;
+      document.getElementById('para-spacing').value = layout.paraSpacing;
+      document.getElementById('first-indent').value = layout.firstIndent;
+      document.getElementById('heading-top').value = layout.headingTop;
+      document.getElementById('block-margin').value = layout.blockMargin;
+      document.getElementById('include-title-page').checked = !!layout.includeTitlePage;
+      document.getElementById('include-toc').checked = !!layout.includeToc;
+
+      document.getElementById('val-line-height').textContent = Number(layout.lineHeight).toFixed(2);
+      document.getElementById('val-para-spacing').textContent = `${layout.paraSpacing} pt`;
+      document.getElementById('val-first-indent').textContent = `${Number(layout.firstIndent).toFixed(2)} cm`;
+      document.getElementById('val-heading-top').textContent = `${layout.headingTop} pt`;
+      document.getElementById('val-block-margin').textContent = `${layout.blockMargin} pt`;
+
+      document.getElementById('institution').value = meta.institution || '';
+      document.getElementById('unit').value = meta.unit || '';
+      document.getElementById('program').value = meta.program || '';
+      document.getElementById('author').value = meta.author || '';
+      document.getElementById('report-number').value = meta.reportNumber || '';
+      document.getElementById('title').value = meta.title || '';
+      document.getElementById('subtitle').value = meta.subtitle || '';
+      document.getElementById('subject').value = meta.subject || '';
+      document.getElementById('professor').value = meta.professor || '';
+      document.getElementById('location-year').value = meta.locationYear || '';
+      document.getElementById('date-full').value = meta.dateFull || '';
+
+      document.getElementById('intro-text').value = state.introText || '';
+      document.getElementById('long-quote').value = state.longQuote || '';
+      document.getElementById('quote-source').value = state.quoteSource || '';
+      document.getElementById('equations-raw').value = state.equationsRaw || '';
+      document.getElementById('critical-analysis').value = state.criticalAnalysis || '';
+      document.getElementById('conclusion').value = state.conclusion || '';
+      document.getElementById('references-raw').value = state.referencesRaw || '';
+
+      renderSectionsEditor();
+      renderFiguresEditor();
+      applyCSSVariables();
+      renderPreview();
+    }
+
+    function updateStateFromUI() {
+      state.layout.showCrestCover = document.getElementById('show-crest-cover').checked;
+      state.layout.showCrestTitlePage = document.getElementById('show-crest-titlepage').checked;
+      state.layout.crestHeight = Number(document.getElementById('crest-height').value);
+      state.layout.lineHeight = Number(document.getElementById('line-height').value);
+      state.layout.paraSpacing = Number(document.getElementById('para-spacing').value);
+      state.layout.firstIndent = Number(document.getElementById('first-indent').value);
+      state.layout.headingTop = Number(document.getElementById('heading-top').value);
+      state.layout.blockMargin = Number(document.getElementById('block-margin').value);
+      state.layout.includeTitlePage = document.getElementById('include-title-page').checked;
+      state.layout.includeToc = document.getElementById('include-toc').checked;
+
+      document.getElementById('crest-height-val').textContent = `${state.layout.crestHeight}mm`;
+      document.getElementById('val-line-height').textContent = state.layout.lineHeight.toFixed(2);
+      document.getElementById('val-para-spacing').textContent = `${state.layout.paraSpacing} pt`;
+      document.getElementById('val-first-indent').textContent = `${state.layout.firstIndent.toFixed(2)} cm`;
+      document.getElementById('val-heading-top').textContent = `${state.layout.headingTop} pt`;
+      document.getElementById('val-block-margin').textContent = `${state.layout.blockMargin} pt`;
+
+      state.meta.institution = document.getElementById('institution').value;
+      state.meta.unit = document.getElementById('unit').value;
+      state.meta.program = document.getElementById('program').value;
+      state.meta.author = document.getElementById('author').value;
+      state.meta.reportNumber = document.getElementById('report-number').value;
+      state.meta.title = document.getElementById('title').value;
+      state.meta.subtitle = document.getElementById('subtitle').value;
+      state.meta.subject = document.getElementById('subject').value;
+      state.meta.professor = document.getElementById('professor').value;
+      state.meta.locationYear = document.getElementById('location-year').value;
+      state.meta.dateFull = document.getElementById('date-full').value;
+
+      state.introText = document.getElementById('intro-text').value;
+      state.longQuote = document.getElementById('long-quote').value;
+      state.quoteSource = document.getElementById('quote-source').value;
+      state.equationsRaw = document.getElementById('equations-raw').value;
+      state.criticalAnalysis = document.getElementById('critical-analysis').value;
+      state.conclusion = document.getElementById('conclusion').value;
+      state.referencesRaw = document.getElementById('references-raw').value;
+
+      saveState(state);
+      applyCSSVariables();
+      renderPreview();
     }
 
     function applyCSSVariables() {
-      const sp = state.spacing || SAMPLE_DATA.spacing;
-      document.documentElement.style.setProperty('--line-height', sp.lineHeight);
-      document.documentElement.style.setProperty('--para-spacing', sp.paraSpacing + 'pt');
-      document.documentElement.style.setProperty('--first-indent', sp.firstIndent + 'cm');
-      document.documentElement.style.setProperty('--heading-top', sp.headingTop + 'pt');
-      document.documentElement.style.setProperty('--block-margin', sp.blockMargin + 'pt');
-
-      document.getElementById('sp-lineHeight').value = sp.lineHeight;
-      document.getElementById('val-lineHeight').textContent = Number(sp.lineHeight).toFixed(2);
-      document.getElementById('sp-paraSpacing').value = sp.paraSpacing;
-      document.getElementById('val-paraSpacing').textContent = sp.paraSpacing + ' pt';
-      document.getElementById('sp-firstIndent').value = sp.firstIndent;
-      document.getElementById('val-firstIndent').textContent = Number(sp.firstIndent).toFixed(2) + ' cm';
-      document.getElementById('sp-headingTop').value = sp.headingTop;
-      document.getElementById('val-headingTop').textContent = sp.headingTop + ' pt';
-      document.getElementById('sp-blockMargin').value = sp.blockMargin;
-      document.getElementById('val-blockMargin').textContent = sp.blockMargin + ' pt';
+      const root = document.documentElement.style;
+      root.setProperty('--line-height', String(state.layout.lineHeight));
+      root.setProperty('--para-spacing', `${state.layout.paraSpacing}pt`);
+      root.setProperty('--first-indent', `${state.layout.firstIndent}cm`);
+      root.setProperty('--heading-top', `${state.layout.headingTop}pt`);
+      root.setProperty('--block-margin', `${state.layout.blockMargin}pt`);
+      root.setProperty('--crest-height', `${state.layout.crestHeight}mm`);
     }
 
-    function updateSpacing() {
-      state.spacing = {
-        lineHeight: parseFloat(document.getElementById('sp-lineHeight').value),
-        paraSpacing: parseInt(document.getElementById('sp-paraSpacing').value, 10),
-        firstIndent: parseFloat(document.getElementById('sp-firstIndent').value),
-        headingTop: parseInt(document.getElementById('sp-headingTop').value, 10),
-        blockMargin: parseInt(document.getElementById('sp-blockMargin').value, 10)
-      };
-      applyCSSVariables();
-      saveLocal();
-    }
-
-    function applyPresetSpacing(type) {
-      if (type === 'abnt') {
-        state.spacing = { lineHeight: 1.5, paraSpacing: 6, firstIndent: 1.25, headingTop: 18, blockMargin: 12 };
+    function applyPreset(mode) {
+      if (mode === 'abnt') {
+        state.layout.lineHeight = 1.5;
+        state.layout.paraSpacing = 6;
+        state.layout.firstIndent = 1.25;
+        state.layout.headingTop = 18;
+        state.layout.blockMargin = 12;
       } else {
-        state.spacing = { lineHeight: 1.15, paraSpacing: 4, firstIndent: 1.0, headingTop: 14, blockMargin: 8 };
+        state.layout.lineHeight = 1.15;
+        state.layout.paraSpacing = 4;
+        state.layout.firstIndent = 1.0;
+        state.layout.headingTop = 12;
+        state.layout.blockMargin = 8;
       }
-      applyCSSVariables();
-      saveLocal();
+      saveState(state);
+      populateUIFromState();
     }
 
-    function populateForm() {
-      document.getElementById('instituicao').value = state.instituicao || '';
-      document.getElementById('unidade').value = state.unidade || '';
-      document.getElementById('programa').value = state.programa || '';
-      document.getElementById('autor').value = state.autor || '';
-      document.getElementById('numeroRelatorio').value = state.numeroRelatorio || '';
-      document.getElementById('titulo').value = state.titulo || '';
-      document.getElementById('subtitulo').value = state.subtitulo || '';
-      document.getElementById('disciplina').value = state.disciplina || '';
-      document.getElementById('docente').value = state.docente || '';
-      document.getElementById('localAno').value = state.localAno || '';
-      document.getElementById('dataExtenso').value = state.dataExtenso || '';
-      document.getElementById('showCrestCover').checked = state.showCrestCover !== false;
-      document.getElementById('showCrestTitlePage').checked = !!state.showCrestTitlePage;
-      document.getElementById('crestHeight').value = state.crestHeight || 24;
-      document.getElementById('crestHeightVal').textContent = (state.crestHeight || 24) + 'mm';
-      document.getElementById('includeFolhaRosto').checked = state.includeFolhaRosto !== false;
-      document.getElementById('includeSumario').checked = state.includeSumario !== false;
-
-      document.getElementById('introducao').value = state.introducao || '';
-      document.getElementById('citacaoLonga').value = state.citacaoLonga || '';
-      document.getElementById('analiseCritica').value = state.analiseCritica || '';
-      document.getElementById('conclusao').value = state.conclusao || '';
-      document.getElementById('referencias').value = state.referencias || '';
-
-      applyCSSVariables();
-      renderSectionsForm();
-      renderDocument();
+    function handleCrestUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.layout.crestSrc = String(reader.result);
+        saveState(state);
+        renderPreview();
+      };
+      reader.readAsDataURL(file);
     }
 
-    function updateState() {
-      state.instituicao = document.getElementById('instituicao').value;
-      state.unidade = document.getElementById('unidade').value;
-      state.programa = document.getElementById('programa').value;
-      state.autor = document.getElementById('autor').value;
-      state.numeroRelatorio = document.getElementById('numeroRelatorio').value;
-      state.titulo = document.getElementById('titulo').value;
-      state.subtitulo = document.getElementById('subtitulo').value;
-      state.disciplina = document.getElementById('disciplina').value;
-      state.docente = document.getElementById('docente').value;
-      state.localAno = document.getElementById('localAno').value;
-      state.dataExtenso = document.getElementById('dataExtenso').value;
-      state.showCrestCover = document.getElementById('showCrestCover').checked;
-      state.showCrestTitlePage = document.getElementById('showCrestTitlePage').checked;
-      state.crestHeight = parseInt(document.getElementById('crestHeight').value, 10);
-      document.getElementById('crestHeightVal').textContent = state.crestHeight + 'mm';
-      state.includeFolhaRosto = document.getElementById('includeFolhaRosto').checked;
-      state.includeSumario = document.getElementById('includeSumario').checked;
-
-      state.introducao = document.getElementById('introducao').value;
-      state.citacaoLonga = document.getElementById('citacaoLonga').value;
-      state.analiseCritica = document.getElementById('analiseCritica').value;
-      state.conclusao = document.getElementById('conclusao').value;
-      state.referencias = document.getElementById('referencias').value;
-
-      saveLocal();
-      renderDocument();
+    function resetCrest() {
+      state.layout.crestSrc = DEFAULT_CREST_SVG;
+      saveState(state);
+      renderPreview();
     }
 
-    function renderSectionsForm() {
-      const container = document.getElementById('sections-container');
+    function addSection() {
+      state.sections.push({
+        id: `sec-${Date.now()}`,
+        heading: 'NOVA SEÇÃO',
+        body: ''
+      });
+      saveState(state);
+      renderSectionsEditor();
+      renderPreview();
+    }
+
+    function removeSection(idx) {
+      state.sections.splice(idx, 1);
+      saveState(state);
+      renderSectionsEditor();
+      renderPreview();
+    }
+
+    function renderSectionsEditor() {
+      const container = document.getElementById('sections-editor');
       container.innerHTML = '';
       state.sections.forEach((sec, idx) => {
         const card = document.createElement('div');
-        card.className = 'p-3 rounded-lg border border-slate-200 bg-slate-50 space-y-2.5';
+        card.className = 'rounded border border-slate-200 p-2.5 space-y-2 bg-slate-50/60';
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5 flex-1">
-              <input type="text" value="${escapeHtml(sec.number)}" onchange="updateSection(${idx}, 'number', this.value)" class="w-14 border border-slate-300 rounded px-2 py-1 text-xs font-bold" placeholder="2" />
-              <select onchange="updateSection(${idx}, 'level', parseInt(this.value))" class="border border-slate-300 rounded px-1.5 py-1 text-xs bg-white">
-                <option value="1" ${sec.level === 1 ? 'selected' : ''}>Primária (CAIXA ALTA)</option>
-                <option value="2" ${sec.level === 2 ? 'selected' : ''}>Subseção</option>
-              </select>
-            </div>
-            <button onclick="removeSection(${idx})" class="text-xs text-red-600 hover:underline">Excluir</button>
+            <span class="text-xs font-semibold text-slate-700">Seção ${idx + 2}</span>
+            <button type="button" onclick="removeSection(${idx})" class="text-xs text-red-600 hover:underline">Remover</button>
           </div>
-          <input type="text" value="${escapeHtml(sec.title)}" oninput="updateSection(${idx}, 'title', this.value)" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs font-medium" placeholder="Título da seção" />
-          <textarea rows="4" oninput="updateSection(${idx}, 'text', this.value)" class="w-full border border-slate-300 rounded p-2 text-xs leading-relaxed" placeholder="Texto técnico (use • no início da linha para marcadores)">${escapeHtml(sec.text)}</textarea>
-
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-semibold text-slate-600">Equações LaTeX</span>
-              <button onclick="addEquation(${idx})" class="text-[11px] text-blue-600 font-medium hover:underline">+ Adicionar Equação</button>
-            </div>
-            ${(sec.equations || []).map((eq, eIdx) => `
-              <div class="flex items-center gap-1.5">
-                <input type="text" value="${escapeHtml(eq)}" oninput="updateEquation(${idx},${eIdx}, this.value)" class="flex-1 border border-slate-300 rounded px-2 py-1 text-xs font-mono bg-white" placeholder="Ex: \\sigma = E \\varepsilon" />
-                <button onclick="removeEquation(${idx},${eIdx})" class="px-1.5 py-1 text-xs text-red-500 hover:bg-red-50 rounded">✕</button>
-              </div>
-            `).join('')}
-          </div>
-
-          <div class="pt-1 border-t border-slate-200 space-y-1.5">
-            <span class="text-[11px] font-semibold text-slate-600 block">Figura da Seção (Opcional)</span>
-            <div class="grid grid-cols-2 gap-1.5">
-              <input type="text" value="${escapeHtml(sec.figureTitle || '')}" oninput="updateSection(${idx}, 'figureTitle', this.value)" class="border border-slate-300 rounded px-2 py-1 text-xs bg-white" placeholder="Título da Figura" />
-              <input type="text" value="${escapeHtml(sec.figureSource || '')}" oninput="updateSection(${idx}, 'figureSource', this.value)" class="border border-slate-300 rounded px-2 py-1 text-xs bg-white" placeholder="Fonte (ex: Autor, 2026)" />
-            </div>
-            <div class="flex items-center gap-2">
-              <label class="px-2 py-1 rounded bg-white border border-slate-300 text-[11px] cursor-pointer hover:bg-slate-100">
-                Selecionar Imagem
-                <input type="file" accept="image/*" onchange="uploadSectionFigure(event, ${idx})" class="hidden" />
-              </label>
-              ${sec.figureDataUrl ? `<button onclick="removeSectionFigure(${idx})" class="text-[11px] text-red-600 underline">Remover imagem</button>` : ''}
-            </div>
-          </div>
+          <input type="text" value="${escapeAttr(sec.heading)}" placeholder="Título da seção"
+            oninput="state.sections[${idx}].heading = this.value; saveState(); renderPreview();"
+            class="w-full rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium" />
+          <textarea rows="3" placeholder="Conteúdo da seção"
+            oninput="state.sections[${idx}].body = this.value; saveState(); renderPreview();"
+            class="w-full rounded border border-slate-300 bg-white p-2 text-xs">${escapeHtml(sec.body)}</textarea>
         `;
         container.appendChild(card);
       });
     }
 
-    function addSection() {
-      const nextNum = String(state.sections.length + 2);
-      state.sections.push({
-        id: Date.now(),
-        number: nextNum,
-        title: "NOVA SEÇÃO TÉCNICA",
-        level: 1,
-        text: "",
-        equations: [],
-        figureTitle: "",
-        figureSource: "",
-        figureDataUrl: ""
+    function addFigure() {
+      state.figures.push({
+        id: `fig-${Date.now()}`,
+        caption: `Figura ${state.figures.length + 1}`,
+        source: 'Elaborado pelo autor.',
+        imageData: ''
       });
-      saveLocal();
-      renderSectionsForm();
-      renderDocument();
+      saveState(state);
+      renderFiguresEditor();
+      renderPreview();
     }
 
-    function removeSection(idx) {
-      state.sections.splice(idx, 1);
-      saveLocal();
-      renderSectionsForm();
-      renderDocument();
+    function removeFigure(idx) {
+      state.figures.splice(idx, 1);
+      saveState(state);
+      renderFiguresEditor();
+      renderPreview();
     }
 
-    function updateSection(idx, field, value) {
-      state.sections[idx][field] = value;
-      saveLocal();
-      renderDocument();
-    }
-
-    function addEquation(secIdx) {
-      if (!state.sections[secIdx].equations) state.sections[secIdx].equations = [];
-      state.sections[secIdx].equations.push("");
-      saveLocal();
-      renderSectionsForm();
-      renderDocument();
-    }
-
-    function updateEquation(secIdx, eqIdx, val) {
-      state.sections[secIdx].equations[eqIdx] = val;
-      saveLocal();
-      renderDocument();
-    }
-
-    function removeEquation(secIdx, eqIdx) {
-      state.sections[secIdx].equations.splice(eqIdx, 1);
-      saveLocal();
-      renderSectionsForm();
-      renderDocument();
-    }
-
-    function uploadSectionFigure(event, secIdx) {
-      const file = event.target.files[0];
+    function handleFigureImage(idx, event) {
+      const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = e => {
-        state.sections[secIdx].figureDataUrl = e.target.result;
-        saveLocal();
-        renderSectionsForm();
-        renderDocument();
+      reader.onload = () => {
+        state.figures[idx].imageData = String(reader.result);
+        saveState(state);
+        renderPreview();
       };
       reader.readAsDataURL(file);
     }
 
-    function removeSectionFigure(secIdx) {
-      state.sections[secIdx].figureDataUrl = "";
-      saveLocal();
-      renderSectionsForm();
-      renderDocument();
+    function renderFiguresEditor() {
+      const container = document.getElementById('figures-editor');
+      container.innerHTML = '';
+      state.figures.forEach((fig, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded border border-slate-200 p-2.5 space-y-2 bg-slate-50/60';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-700">Figura ${idx + 1}</span>
+            <button type="button" onclick="removeFigure(${idx})" class="text-xs text-red-600 hover:underline">Remover</button>
+          </div>
+          <input type="text" value="${escapeAttr(fig.caption)}" placeholder="Legenda da figura"
+            oninput="state.figures[${idx}].caption = this.value; saveState(); renderPreview();"
+            class="w-full rounded border border-slate-300 bg-white px-2.5 py-1 text-xs" />
+          <input type="text" value="${escapeAttr(fig.source)}" placeholder="Fonte da figura"
+            oninput="state.figures[${idx}].source = this.value; saveState(); renderPreview();"
+            class="w-full rounded border border-slate-300 bg-white px-2.5 py-1 text-xs" />
+          <input type="file" accept="image/*" onchange="handleFigureImage(${idx}, event)" class="text-xs" />
+        `;
+        container.appendChild(card);
+      });
     }
 
-    function uploadCrest(event) {
-      const file = event.target.files[0];
+    function insertEqSnippet(snippet) {
+      const area = document.getElementById('equations-raw');
+      area.value = area.value.trim() ? `${area.value.trim()}\n${snippet}` : snippet;
+      updateStateFromUI();
+    }
+
+    function formatParagraphs(text) {
+      if (!text || !text.trim()) return '';
+      return text
+        .split(/\n\s*\n/)
+        .map((block) => block.trim())
+        .filter(Boolean)
+        .map((block) => {
+          if (/^[-•]\s+/.test(block)) {
+            const items = block
+              .split('\n')
+              .map((line) => line.replace(/^[-•]\s+/, '').trim())
+              .filter(Boolean)
+              .map((line) => `<p class="no-indent">• ${escapeHtml(line)}</p>`)
+              .join('');
+            return items;
+          }
+          return `<p>${escapeHtml(block).replace(/\n/g, '<br>')}</p>`;
+        })
+        .join('');
+    }
+
+    function renderPreview() {
+      const out = document.getElementById('document-output');
+      const { meta, layout } = state;
+      const crestSrc = layout.crestSrc || DEFAULT_CREST_SVG;
+
+      const coverCrestHtml = layout.showCrestCover
+        ? `<div style="text-align:center;margin-bottom:10pt;"><img src="${crestSrc}" alt="Brasão UFPA" class="crest-img" /></div>`
+        : '';
+
+      const titlePageCrestHtml = layout.showCrestTitlePage
+        ? `<div style="text-align:center;margin-bottom:10pt;"><img src="${crestSrc}" alt="Brasão UFPA" class="crest-img" /></div>`
+        : '';
+
+      const coverHtml = `
+        <div class="a4-page" style="display:flex;flex-direction:column;justify-content:space-between;text-align:center;">
+          <div>
+            ${coverCrestHtml}
+            <div style="font-weight:bold;text-transform:uppercase;">${escapeHtml(meta.institution || 'INSTITUIÇÃO')}</div>
+            <div style="text-transform:uppercase;">${escapeHtml(meta.unit || '')}</div>
+            <div style="text-transform:uppercase;">${escapeHtml(meta.program || '')}</div>
+          </div>
+
+          <div style="margin:auto 0;padding:24pt 0;">
+            <div style="font-weight:bold;text-transform:uppercase;margin-bottom:8pt;">
+              RELATÓRIO TÉCNICO ${meta.reportNumber ? `N. ${escapeHtml(meta.reportNumber)}` : ''}
+            </div>
+            <div style="font-weight:bold;font-size:14pt;text-transform:uppercase;margin-bottom:8pt;">
+              ${escapeHtml(meta.title || 'TÍTULO DO RELATÓRIO')}
+            </div>
+            ${meta.subtitle ? `<div style="font-size:12pt;">${escapeHtml(meta.subtitle)}</div>` : ''}
+          </div>
+
+          <div>
+            <div style="font-weight:bold;text-transform:uppercase;margin-bottom:16pt;">
+              ${escapeHtml(meta.author || 'AUTOR')}
+            </div>
+            <div style="text-transform:uppercase;">${escapeHtml(meta.locationYear || '')}</div>
+          </div>
+        </div>
+      `;
+
+      const titlePageHtml = layout.includeTitlePage
+        ? `
+        <div class="a4-page page-break" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            ${titlePageCrestHtml}
+            <div style="text-align:center;font-weight:bold;text-transform:uppercase;margin-bottom:28pt;">
+              ${escapeHtml(meta.author || 'AUTOR')}
+            </div>
+            <div style="text-align:center;font-weight:bold;font-size:13pt;text-transform:uppercase;margin-bottom:8pt;">
+              ${escapeHtml(meta.title || 'TÍTULO DO RELATÓRIO')}
+            </div>
+            ${meta.subtitle ? `<div style="text-align:center;margin-bottom:20pt;">${escapeHtml(meta.subtitle)}</div>` : ''}
+            <div class="a4-quote" style="margin-left:8cm;">
+              Relatório técnico apresentado à disciplina <strong>${escapeHtml(meta.subject || '—')}</strong>, vinculado ao ${escapeHtml(meta.program || meta.institution || 'programa acadêmico')}, sob orientação de ${escapeHtml(meta.professor || 'docente responsável')}.
+            </div>
+          </div>
+          <div style="text-align:center;text-transform:uppercase;">
+            ${escapeHtml(meta.locationYear || '')}
+          </div>
+        </div>
+      `
+        : '';
+
+      const tocEntries = ['1 INTRODUÇÃO'];
+      state.sections.forEach((sec, idx) => {
+        tocEntries.push(`${idx + 2} ${(sec.heading || 'SEÇÃO').toUpperCase()}`);
+      });
+      if (state.criticalAnalysis.trim()) tocEntries.push(`${state.sections.length + 2} ANÁLISE CRÍTICA`);
+      tocEntries.push(`${state.sections.length + (state.criticalAnalysis.trim() ? 3 : 2)} CONCLUSÃO`);
+      tocEntries.push('REFERÊNCIAS');
+
+      const tocHtml = layout.includeToc
+        ? `
+        <div class="a4-page page-break">
+          <h1 style="margin-top:0;text-align:center;margin-bottom:18pt;">SUMÁRIO</h1>
+          ${tocEntries.map((item) => `<p class="no-indent">${escapeHtml(item)}</p>`).join('')}
+        </div>
+      `
+        : '';
+
+      const equations = (state.equationsRaw || '')
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean);
+
+      const equationsHtml = equations.length
+        ? equations
+            .map(
+              (eq, i) => `
+          <div class="a4-eq-block">
+            <div>$$${eq}$$</div>
+            <div class="no-indent" style="text-align:right;font-size:10pt;">(${i + 1})</div>
+          </div>
+        `
+            )
+            .join('')
+        : '';
+
+      const figuresHtml = (state.figures || [])
+        .map(
+          (fig, i) => `
+        <div class="a4-fig-block">
+          <div class="no-indent" style="font-size:10pt;font-weight:bold;margin-bottom:4pt;">
+            Figura ${i + 1} — ${escapeHtml(fig.caption || '')}
+          </div>
+          ${fig.imageData ? `<img src="${fig.imageData}" alt="Figura ${i + 1}" />` : `<div style="border:1px dashed #94a3b8;padding:18pt;font-size:10pt;color:#475569;">[Imagem da Figura ${i + 1} não anexada]</div>`}
+          <div class="no-indent" style="font-size:10pt;margin-top:4pt;">Fonte: ${escapeHtml(fig.source || '')}</div>
+        </div>
+      `
+        )
+        .join('');
+
+      const sectionsHtml = state.sections
+        .map(
+          (sec, idx) => `
+        <h2>${idx + 2} ${escapeHtml((sec.heading || '').toUpperCase())}</h2>
+        ${formatParagraphs(sec.body)}
+      `
+        )
+        .join('');
+
+      const criticalHtml = state.criticalAnalysis.trim()
+        ? `
+        <h2>${state.sections.length + 2} ANÁLISE CRÍTICA</h2>
+        ${formatParagraphs(state.criticalAnalysis)}
+      `
+        : '';
+
+      const conclusionNum = state.sections.length + (state.criticalAnalysis.trim() ? 3 : 2);
+      const conclusionHtml = `
+        <h2>${conclusionNum} CONCLUSÃO</h2>
+        ${formatParagraphs(state.conclusion)}
+      `;
+
+      const refsList = (state.referencesRaw || '')
+        .split('\n')
+        .map((r) => r.trim())
+        .filter(Boolean);
+
+      const refsHtml = `
+        <h1>REFERÊNCIAS</h1>
+        ${refsList.map((r) => `<p class="no-indent" style="text-align:left;">${escapeHtml(r)}</p>`).join('')}
+      `;
+
+      const bodyPagesHtml = `
+        <div class="a4-page page-break">
+          <h1 style="margin-top:0;">1 INTRODUÇÃO</h1>
+          ${formatParagraphs(state.introText)}
+          ${
+            state.longQuote.trim()
+              ? `<div class="a4-quote">${escapeHtml(state.longQuote)}${state.quoteSource.trim() ? ` (${escapeHtml(state.quoteSource)})` : ''}</div>`
+              : ''
+          }
+          ${sectionsHtml}
+          ${equationsHtml}
+          ${figuresHtml}
+          ${criticalHtml}
+          ${conclusionHtml}
+          ${refsHtml}
+          ${meta.dateFull ? `<p class="no-indent" style="text-align:right;margin-top:24pt;">${escapeHtml(meta.dateFull)}</p>` : ''}
+        </div>
+      `;
+
+      out.innerHTML = coverHtml + titlePageHtml + tocHtml + bodyPagesHtml;
+
+      if (typeof window.renderMathInElement === 'function') {
+        window.renderMathInElement(out, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function resetBlank() {
+      state = createBlankState();
+      saveState(state);
+      populateUIFromState();
+    }
+
+    function loadSampleReport() {
+      state = createSampleState();
+      saveState(state);
+      populateUIFromState();
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `relatorio-${state.meta.reportNumber || 'ufpa'}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(event) {
+      const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = e => {
-        state.crestDataUrl = e.target.result;
-        saveLocal();
-        renderDocument();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          state = {
+            ...createSampleState(),
+            ...parsed,
+            layout: { ...createSampleState().layout, ...(parsed.layout || {}) },
+            meta: { ...createSampleState().meta, ...(parsed.meta || {}) }
+          };
+          saveState(state);
+          populateUIFromState();
+        } catch (_) {
+          alert('Arquivo JSON inválido.');
+        }
       };
-      reader.
+      reader.readAsText(file);
+    }
+
+    function exportTex() {
+      const tex = [
+        '\\documentclass[12pt,a4paper]{article}',
+        '\\usepackage[utf8]{inputenc}',
+        '\\usepackage[brazil]{babel}',
+        '\\usepackage{amsmath,amssymb}',
+        '\\usepackage[top=3cm,bottom=2cm,left=3cm,right=2cm]{geometry}',
+        '\\begin{document}',
+        `\\title{${escapeTex(state.meta.title || 'Relatório Técnico')}}`,
+        `\\author{${escapeTex(state.meta.author || '')}}`,
+        `\\date{${escapeTex(state.meta.dateFull || state.meta.locationYear || '')}}`,
+        '\\maketitle',
+        '\\section{Introdução}',
+        escapeTex(state.introText || ''),
+        ...(state.sections || []).map((s, i) => `\\section{${escapeTex(s.heading || `Seção ${i + 2}`)}}\n${escapeTex(s.body || '')}`),
+        ...(state.equationsRaw || '')
+          .split('\n')
+          .map((l) => l.trim())
+          .filter(Boolean)
+          .map((eq) => `\\begin{equation*}\n${eq}\n\\end{equation*}`),
+        '\\section{Conclusão}',
+        escapeTex(state.conclusion || ''),
+        '\\end{document}'
+      ].join('\n\n');
+
+      const blob = new Blob([tex], { type: 'application/x-tex;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `relatorio-${state.meta.reportNumber || 'ufpa'}.tex`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    function escapeTex(str) {
+      return String(str || '')
+        .replace(/\\/g, '\\textbackslash{}')
+        .replace(/([#$%&_{}])/g, '\\$1')
+        .replace(/~/g, '\\textasciitilde{}')
+        .replace(/\^/g, '\\textasciicircum{}');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      populateUIFromState();
+    });
+  </script>
+</body>
+</html>
